@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía práctica de MAGIX: efectos, plantillas y pistas</title>
+<style>
+  :root{
+    --fondo:#f7f8fa; --texto:#1d2430; --azul:#1f5fa8; --azul-claro:#e6effa;
+    --borde:#c9d3e0; --aviso:#fff6dd; --aviso-borde:#e0b84a; --tip:#e9f7ee; --tip-borde:#4a9e68;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6;color:var(--texto);background:var(--fondo)}
+  header{background:var(--azul);color:#fff;padding:24px 20px}
+  header h1{margin:0 0 6px;font-size:1.6em}
+  header p{margin:0;opacity:.95}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  nav{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:16px 20px;margin-bottom:20px}
+  nav h2{margin:0 0 8px;font-size:1.15em}
+  nav ol{margin:0;padding-left:1.4em;columns:2;column-gap:32px}
+  nav a{color:var(--azul)}
+  .botones{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+  button.ctl{font-size:1em;padding:8px 16px;border-radius:8px;border:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
+  button.ctl:hover,button.ctl:focus{background:var(--azul);color:#fff}
+  details{background:#fff;border:1px solid var(--borde);border-radius:10px;margin-bottom:12px}
+  summary{cursor:pointer;padding:14px 18px;font-size:1.15em;font-weight:600;color:var(--azul);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";display:inline-block;transition:transform .2s}
+  details[open] summary::before{transform:rotate(90deg)}
+  summary:focus{outline:3px solid #f2a900;outline-offset:2px}
+  .cuerpo{padding:0 22px 18px}
+  h3{color:var(--azul);font-size:1.05em;margin:18px 0 6px}
+  kbd{background:#eef1f5;border:1px solid #b8c2d0;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-family:Consolas,monospace;font-size:.9em}
+  .ruta{background:var(--azul-claro);padding:1px 6px;border-radius:4px;font-weight:600}
+  .tip,.aviso{border-left:6px solid;border-radius:6px;padding:10px 14px;margin:12px 0}
+  .tip{background:var(--tip);border-color:var(--tip-borde)}
+  .aviso{background:var(--aviso);border-color:var(--aviso-borde)}
+  table{border-collapse:collapse;width:100%;margin:10px 0}
+  th,td{border:1px solid var(--borde);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--azul-claro)}
+  .pistas{font-family:Consolas,monospace;background:#22272e;color:#e6edf3;padding:14px;border-radius:8px;line-height:1.9;overflow-x:auto}
+  .p1{color:#79c0ff}.p2{color:#ffa657}.p3{color:#7ee787}.p4{color:#d2a8ff}
+  footer{text-align:center;font-size:.85em;color:#5a6577;padding:20px}
+  @media (max-width:700px){nav ol{columns:1}}
+  @media print{details{break-inside:avoid}.botones{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Guía práctica de MAGIX</h1>
+  <p>Efectos más usados, plantillas y pistas (capas): lo esencial, sin tener que aprenderlo a prueba y error.</p>
+</header>
+
+<main>
+<nav aria-label="Índice">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#pantalla">Conoce la pantalla</a></li>
+    <li><a href="#orden">El orden de trabajo</a></li>
+    <li><a href="#basico">Lo básico en la línea de tiempo</a></li>
+    <li><a href="#pistas">Las pistas (capas)</a></li>
+    <li><a href="#transiciones">Transiciones entre fotos o clips</a></li>
+    <li><a href="#titulos">Títulos y textos</a></li>
+    <li><a href="#efectos">Los efectos más usados</a></li>
+    <li><a href="#camara">Cámara/zoom (efecto Ken Burns)</a></li>
+    <li><a href="#keyframes">Puntos de animación (keyframes)</a></li>
+    <li><a href="#plantillas">Cómo usar las plantillas</a></li>
+    <li><a href="#audio">Música y sonido</a></li>
+    <li><a href="#exportar">Exportar el video</a></li>
+    <li><a href="#problemas">Problemas frecuentes</a></li>
+    <li><a href="#atajos">Atajos de teclado</a></li>
+  </ol>
+  <div class="botones">
+    <button class="ctl" type="button" onclick="todas(true)">Abrir todas las secciones</button>
+    <button class="ctl" type="button" onclick="todas(false)">Cerrar todas las secciones</button>
+  </div>
+</nav>
+
+<div class="aviso"><strong>Nota:</strong> Los nombres de esta guía corresponden a la versión en español que se ve en tu pantalla (pestañas <em>Importación, Efectos, Plantillas, Audio, Store, MAGIX Hub</em>). Algunos nombres pueden variar un poco de una versión de MAGIX a otra, pero el funcionamiento es el mismo.</div>
+
+<!-- 1 -->
+<details id="pantalla">
+<summary>1. Conoce la pantalla</summary>
+<div class="cuerpo">
+<p>La pantalla tiene tres zonas principales:</p>
+<table>
+<tr><th>Zona</th><th>Qué hace</th></tr>
+<tr><td><strong>Monitor de vista previa</strong></td><td>Muestra el video en el punto donde está la línea roja (el marcador de reproducción).</td></tr>
+<tr><td><strong>Panel de medios</strong> (arriba)</td><td>Tiene las pestañas <span class="ruta">Importación</span>, <span class="ruta">Efectos</span>, <span class="ruta">Plantillas</span>, <span class="ruta">Audio</span>, <span class="ruta">Store</span> y <span class="ruta">MAGIX Hub</span>. De aquí se sacan las fotos, los efectos y las plantillas.</td></tr>
+<tr><td><strong>Línea de tiempo</strong> (abajo)</td><td>Las pistas, una debajo de otra, donde se colocan los clips. La línea roja indica el momento actual.</td></tr>
+</table>
+<p>Arriba a la derecha están los tres modos del programa: <span class="ruta">Editar</span> (donde se trabaja casi siempre), <span class="ruta">Grabar</span> (para grabar discos) y <span class="ruta">Exportación</span> (para crear el archivo de video final).</p>
+<div class="tip"><strong>Consejo:</strong> Cuando abres un efecto, debajo del panel aparece una pequeña línea de tiempo propia del efecto. Ahí se ven los <a href="#keyframes">puntos de animación</a>.</div>
+</div>
+</details>
+
+<!-- 2 -->
+<details id="orden">
+<summary>2. El orden de trabajo</summary>
+<div class="cuerpo">
+<p>Si sigues este orden, deshaces menos trabajo:</p>
+<ol>
+  <li><strong>Importar</strong> las fotos, videos y música (pestaña <span class="ruta">Importación</span>, arrastrando a la línea de tiempo).</li>
+  <li><strong>Ordenar y cortar:</strong> pon los clips en orden y ajusta cuánto dura cada uno.</li>
+  <li><strong>Transiciones</strong> entre clips.</li>
+  <li><strong>Efectos de imagen</strong> (color, brillo, cámara/zoom).</li>
+  <li><strong>Títulos y textos</strong>.</li>
+  <li><strong>Música y volumen</strong>.</li>
+  <li><strong>Revisar</strong> todo de principio a fin.</li>
+  <li><strong>Exportar</strong>.</li>
+</ol>
+<div class="aviso"><strong>Importante:</strong> Haz los efectos de movimiento después de fijar la duración de cada foto. Si cambias la duración después, el movimiento se estira o se encoge.</div>
+</div>
+</details>
+
+<!-- 3 -->
+<details id="basico">
+<summary>3. Lo básico en la línea de tiempo</summary>
+<div class="cuerpo">
+<h3>Seleccionar</h3>
+<p>Haz clic sobre un clip. Se pone de otro color (en tu pantalla, amarillo). Todo lo que hagas en el panel de efectos se aplica <strong>al clip seleccionado</strong>.</p>
+<h3>Cortar un clip en dos</h3>
+<p>Coloca la línea roja donde quieres cortar, selecciona el clip y pulsa <kbd>T</kbd>.</p>
+<h3>Borrar</h3>
+<p>Selecciona el clip y pulsa <kbd>Supr</kbd>.</p>
+<h3>Cambiar la duración de una foto</h3>
+<p>Arrastra el borde derecho del clip hacia la izquierda (más corta) o hacia la derecha (más larga). Para fotos, de 5 a 7 segundos suele ser una buena duración.</p>
+<h3>Mover un clip</h3>
+<p>Arrástralo con el ratón a otro punto o a otra pista.</p>
+<h3>Acercar o alejar la línea de tiempo</h3>
+<p>Usa los botones <strong>−</strong> y <strong>+</strong> de la esquina inferior derecha de la línea de tiempo, junto al porcentaje.</p>
+<h3>Deshacer</h3>
+<p><kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace el último paso. Úsalo sin miedo: es la mejor herramienta para aprender.</p>
+</div>
+</details>
+
+<!-- 4 -->
+<details id="pistas">
+<summary>4. Las pistas (capas): cómo funcionan</summary>
+<div class="cuerpo">
+<p>Las pistas son los carriles horizontales de la línea de tiempo. Funcionan como hojas transparentes colocadas una encima de otra.</p>
+<div class="aviso"><strong>La regla de oro en MAGIX:</strong> la pista de <strong>más abajo</strong> en la pantalla queda <strong>delante</strong>. La pista 1 (la de arriba) es el fondo. Lo que pongas en la pista 2 tapa la pista 1, lo de la pista 3 tapa la 2, y así sucesivamente.</div>
+<div class="pistas" role="img" aria-label="Esquema de pistas: pista 1 fondo, pista 2 imagen superpuesta, pista 3 títulos, pista 4 música">
+<span class="p1">Pista 1 │ ████ Fotos y videos principales (FONDO) ████</span><br>
+<span class="p2">Pista 2 │        ▓▓ foto pequeña encima ▓▓          </span><br>
+<span class="p3">Pista 3 │   ░ Título ░              ░ Créditos ░    </span><br>
+<span class="p4">Pista 4 │ ♪♪♪♪♪♪♪♪♪♪♪ Música ♪♪♪♪♪♪♪♪♪♪♪♪♪♪♪♪♪♪♪</span>
+</div>
+<h3>Para qué sirven las capas</h3>
+<ul>
+  <li><strong>Imagen en imagen:</strong> una foto pequeña sobre otra que ocupa toda la pantalla. Pon la foto grande en la pista 1 y la pequeña en la pista 2. Después achica la pequeña con una plantilla (ver <a href="#plantillas">Plantillas</a>) o con <span class="ruta">Tamaño/Posición/Rotación</span>.</li>
+  <li><strong>Títulos sobre imágenes:</strong> el texto va en una pista inferior a la de las fotos, para que quede delante.</li>
+  <li><strong>Logos o marcas de agua:</strong> una imagen PNG con fondo transparente en una pista inferior, pequeña y en una esquina.</li>
+  <li><strong>Música y narración:</strong> en sus propias pistas, para manejar su volumen por separado.</li>
+</ul>
+<div class="tip"><strong>Si la pista de delante ocupa toda la pantalla, tapa por completo la de atrás.</strong> Para que se vea el fondo, la imagen de delante tiene que ser más pequeña, tener partes transparentes (PNG) o ser un texto.</div>
+<h3>Fundido entre clips de la misma pista</h3>
+<p>Si arrastras un clip para que se monte un poco sobre el anterior <strong>en la misma pista</strong>, MAGIX crea un fundido automáticamente. Es la zona marcada con una <strong>X</strong> en tus clips.</p>
+</div>
+</details>
+
+<!-- 5 -->
+<details id="transiciones">
+<summary>5. Transiciones entre fotos o clips</summary>
+<div class="cuerpo">
+<ol>
+  <li>Abre la pestaña <span class="ruta">Plantillas</span> y busca la carpeta de <strong>Transiciones</strong> (o <em>Fundidos</em>).</li>
+  <li>Pasa el ratón sobre una transición para verla en movimiento.</li>
+  <li>Arrástrala y suéltala en la unión entre dos clips.</li>
+</ol>
+<p>Para hacerla más larga o más corta, haz más grande o más pequeña la zona en que se montan los dos clips.</p>
+<div class="tip"><strong>Consejo de estilo:</strong> Usa una o dos transiciones en todo el video (por ejemplo, el fundido suave). Si usas muchas transiciones distintas, el video se ve poco profesional y distrae.</div>
+</div>
+</details>
+
+<!-- 6 -->
+<details id="titulos">
+<summary>6. Títulos y textos</summary>
+<div class="cuerpo">
+<ol>
+  <li>Coloca la línea roja donde debe aparecer el texto.</li>
+  <li>Abre <span class="ruta">Plantillas → Títulos</span> y escoge un estilo.</li>
+  <li>Arrástralo a una pista <strong>debajo</strong> de tus fotos, para que quede delante.</li>
+  <li>Escribe el texto directamente en el monitor de vista previa.</li>
+  <li>Cambia la letra, el color y el tamaño en <span class="ruta">Efectos → Edición de títulos</span>.</li>
+  <li>Alarga o acorta el clip del título para cambiar cuánto tiempo se ve.</li>
+</ol>
+<div class="tip"><strong>Para que se lea bien:</strong> usa letras grandes y sencillas, con buen contraste (blanco con sombra sobre fotos, por ejemplo). Deja cada texto en pantalla el tiempo suficiente para leerlo en voz alta dos veces.</div>
+</div>
+</details>
+
+<!-- 7 -->
+<details id="efectos">
+<summary>7. Los efectos más usados</summary>
+<div class="cuerpo">
+<p>Todos están en la pestaña <span class="ruta">Efectos</span>. Siempre se aplican al <strong>clip seleccionado</strong>.</p>
+<h3>Vista/Animación (movimiento y encuadre)</h3>
+<table>
+<tr><th>Efecto</th><th>Para qué sirve</th></tr>
+<tr><td><strong>Tamaño/Posición/Rotación</strong></td><td>Achicar, mover o girar una imagen. Es la base de la imagen en imagen y de las animaciones hechas a mano.</td></tr>
+<tr><td><strong>Segmento</strong></td><td>Recortar la imagen: quedarse con una parte, quitar bordes negros o cambiar la proporción.</td></tr>
+<tr><td><strong>Cámara y de zoom</strong></td><td>Acercamientos y recorridos sobre fotos. Ver la <a href="#camara">sección 8</a>.</td></tr>
+<tr><td><strong>Orientación/Horizonte</strong></td><td>Enderezar una foto torcida o girarla 90°.</td></tr>
+<tr><td><strong>Corrección de objetivo</strong></td><td>Corregir la curvatura de lentes gran angular (por ejemplo, de una cámara deportiva).</td></tr>
+<tr><td><strong>Deformación 3D</strong></td><td>Inclinar la imagen en perspectiva, como si fuera una tarjeta en el espacio.</td></tr>
+<tr><td><strong>Plantillas de movimiento</strong></td><td>Movimientos ya preparados que se aplican con un clic.</td></tr>
+</table>
+<h3>Efectos de vídeo (imagen y color)</h3>
+<ul>
+  <li><strong>Brillo y contraste:</strong> para fotos oscuras o lavadas. Es el ajuste que más vas a usar.</li>
+  <li><strong>Color:</strong> para corregir fotos demasiado amarillas o azules, o para pasarlas a blanco y negro o sepia.</li>
+  <li><strong>Nitidez:</strong> con poca cantidad. Si se exagera, aparecen bordes raros.</li>
+  <li><strong>Velocidad</strong> (en clips de video): cámara lenta o rápida.</li>
+  <li><strong>Estabilización</strong> (en clips de video): reduce el temblor de la cámara en mano.</li>
+</ul>
+<h3>Cómo quitar un efecto</h3>
+<p>Si acabas de aplicarlo, usa <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Si es más antiguo, selecciona el clip, abre ese mismo efecto y devuelve sus valores a cero o al valor inicial. Muchos paneles de efectos tienen un botón o menú (☰) para restablecer.</p>
+<div class="tip"><strong>Para aplicar el mismo efecto a varias fotos:</strong> selecciónalas todas (<kbd>Ctrl</kbd>+clic en cada una) antes de aplicar el efecto.</div>
+</div>
+</details>
+
+<!-- 8 -->
+<details id="camara">
+<summary>8. Cámara/zoom (efecto Ken Burns)</summary>
+<div class="cuerpo">
+<p>Este efecto da vida a las fotos fijas: la cámara se acerca, se aleja o recorre la imagen.</p>
+<ol>
+  <li>Selecciona la foto en la línea de tiempo.</li>
+  <li>Abre <span class="ruta">Efectos → Vista/Animación → Cámara y de zoom</span>.</li>
+  <li><strong>Segmento:</strong> elige qué parte de la foto verá la cámara. También puedes ajustar el marco punteado con sus tiradores naranjas y arrastrarlo para colocarlo. Un segmento más pequeño produce un zoom más fuerte.</li>
+  <li><strong>Período:</strong> elige si el movimiento dura todo el clip (<em>Toda la duración</em>), solo al principio o al final (<em>2 segundos del borde</em>), solo en la parte central (<em>30% del centro</em>) o un tramo que marques tú (<em>Definido por el usuario</em>).</li>
+  <li><strong>Zoom:</strong>
+    <ul>
+      <li><strong>Al segmento</strong>: se acerca (zoom in), de la foto completa al segmento.</li>
+      <li><strong>Del segmento</strong>: se aleja (zoom out), del segmento a la foto completa.</li>
+    </ul>
+  </li>
+  <li><strong>Mover hacia:</strong> con las 8 flechas, la cámara recorre la foto en esa dirección. Es ideal para fotos de grupo anchas.</li>
+  <li>Pulsa <strong>Vista previa</strong> o reproduce el clip con la <kbd>barra espaciadora</kbd>.</li>
+</ol>
+<p>Al aplicar el zoom, MAGIX coloca automáticamente dos puntos de animación: uno al principio y otro al final. Si arrastras el punto final hacia la izquierda, el zoom se hace más rápido.</p>
+<div class="tip"><strong>Consejos:</strong>
+<ul>
+  <li>Alterna los movimientos: una foto con zoom in, la siguiente con zoom out, la otra con paneo.</li>
+  <li>Prefiere movimientos lentos y suaves. Los rápidos marean.</li>
+  <li>Si la foto es de baja resolución, acércate poco, porque se pixela.</li>
+  <li>En las fotos de personas, termina el movimiento con las caras bien encuadradas.</li>
+</ul></div>
+</div>
+</details>
+
+<!-- 9 -->
+<details id="keyframes">
+<summary>9. Puntos de animación (keyframes)</summary>
+<div class="cuerpo">
+<p>Un punto de animación guarda <strong>cómo está la imagen en un momento</strong>: tamaño, posición, etc. Si pones dos puntos distintos, MAGIX calcula el movimiento entre uno y otro.</p>
+<h3>Ejemplo: una foto que entra volando desde la izquierda</h3>
+<ol>
+  <li>Selecciona la foto (en una pista de delante) y abre <span class="ruta">Tamaño/Posición/Rotación</span>.</li>
+  <li>Pon la línea roja al principio del clip y coloca un punto de animación con la foto fuera del cuadro, a la izquierda. Para ver fuera del cuadro, aleja la vista del monitor con <kbd>Ctrl</kbd>+rueda del ratón.</li>
+  <li>Mueve la línea roja un par de segundos adelante, coloca otro punto y arrastra la foto a su lugar final.</li>
+  <li>Reproduce: la foto entra deslizándose.</li>
+</ol>
+<h3>Reglas sencillas</h3>
+<ul>
+  <li>Si los puntos están <strong>cerca</strong> uno del otro, el movimiento es <strong>rápido</strong>.</li>
+  <li>Si los puntos están <strong>lejos</strong>, el movimiento es <strong>lento</strong>.</li>
+  <li>Los puntos aparecen en la pequeña línea de tiempo del efecto, debajo del panel. Puedes arrastrarlos o borrarlos.</li>
+</ul>
+</div>
+</details>
+
+<!-- 10 -->
+<details id="plantillas">
+<summary>10. Cómo usar las plantillas</summary>
+<div class="cuerpo">
+<p>Las plantillas son efectos, títulos y transiciones ya preparados. Están en la pestaña <span class="ruta">Plantillas</span> y también hay algunas dentro de <span class="ruta">Efectos</span>, por ejemplo <em>Plantillas de movimiento</em>.</p>
+<h3>Cómo se aplican</h3>
+<ol>
+  <li><strong>Selecciona el clip</strong> en la línea de tiempo.</li>
+  <li>Coloca la línea roja dentro de ese clip, para verlo en el monitor.</li>
+  <li>Pasa el ratón sobre una plantilla. Aparece una pequeña ventana con botones:
+    <ul>
+      <li>botón con <strong>flecha a la derecha</strong> ▶: muestra una vista previa;</li>
+      <li>botón con <strong>flecha hacia abajo</strong> ⬇: la aplica al clip seleccionado.</li>
+    </ul>
+  </li>
+  <li>También puedes arrastrar la plantilla y soltarla sobre el clip.</li>
+</ol>
+<div class="aviso"><strong>Antes de probar otra plantilla</strong>, deshaz la anterior con <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Si no lo haces, se acumulan y el resultado sale raro. Esta suele ser la causa de muchos resultados extraños.</div>
+<h3>Plantillas útiles</h3>
+<ul>
+  <li><strong>Imagen en imagen</strong> (en <em>Elementos de diseño</em>): achican y colocan la foto de la pista de delante con un clic. Hay parejas (izquierda/derecha) para mostrar dos fotos a la vez.</li>
+  <li><strong>Títulos</strong>: textos con estilo y animación.</li>
+  <li><strong>Transiciones</strong>: para unir clips.</li>
+  <li><strong>Plantillas de movimiento / zoom</strong>: acercamientos ya hechos. Después de aplicarlas puedes ajustar sus puntos de animación.</li>
+  <li><strong>Intros y outros</strong>: aperturas y cierres listos (según la versión).</li>
+</ul>
+<div class="tip"><strong>Una plantilla de zoom dura lo que dura el clip.</strong> Si quieres el zoom solo en una parte, corta el clip con <kbd>T</kbd> y aplica la plantilla solo al trozo que te interesa.</div>
+</div>
+</details>
+
+<!-- 11 -->
+<details id="audio">
+<summary>11. Música y sonido</summary>
+<div class="cuerpo">
+<ul>
+  <li>Pon la música en su <strong>propia pista</strong>, por debajo de las imágenes.</li>
+  <li><strong>Entrada y salida suaves:</strong> en las esquinas superiores del clip de audio hay unos tiradores redondos. Arrástralos hacia adentro para que la música entre y salga poco a poco. Funciona igual en los clips de video y de foto.</li>
+  <li><strong>Volumen:</strong> ajústalo en la pestaña <span class="ruta">Audio</span> o con la curva de volumen del clip.</li>
+  <li><strong>Narración:</strong> si hay voz, baja la música a un volumen de fondo.</li>
+  <li>Para que la música termine junto con las imágenes, córtala con <kbd>T</kbd> y aplica una salida suave.</li>
+</ul>
+</div>
+</details>
+
+<!-- 12 -->
+<details id="exportar">
+<summary>12. Exportar el video</summary>
+<div class="cuerpo">
+<ol>
+  <li>Guarda el proyecto (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+  <li>Pulsa <span class="ruta">Exportación</span> (arriba a la derecha) o ve a <span class="ruta">Archivo → Exportar película</span>.</li>
+  <li>Elige <strong>MP4</strong>: funciona en YouTube, teléfonos, Zoom y Brightspace.</li>
+  <li>Resolución recomendada: <strong>1920 × 1080 (Full HD)</strong>.</li>
+  <li>Elige la carpeta y el nombre, y espera a que termine.</li>
+</ol>
+<div class="aviso">El archivo del <strong>proyecto</strong> (el que se abre en MAGIX) <strong>no es el video</strong>. El video que compartes es el <strong>.mp4</strong> exportado. Conserva los dos.</div>
+</div>
+</details>
+
+<!-- 13 -->
+<details id="problemas">
+<summary>13. Problemas frecuentes y soluciones</summary>
+<div class="cuerpo">
+<table>
+<tr><th>Problema</th><th>Causa probable / solución</th></tr>
+<tr><td>El efecto no hace nada.</td><td>No había ningún clip seleccionado, o había otro. Haz clic en el clip correcto y repite.</td></tr>
+<tr><td>Una imagen no se ve.</td><td>Otra imagen de una pista de más abajo la está tapando. Recuerda que la pista inferior queda delante.</td></tr>
+<tr><td>El resultado sale raro después de probar varias plantillas.</td><td>Se acumularon los efectos. Usa <kbd>Ctrl</kbd>+<kbd>Z</kbd> varias veces y aplica una sola.</td></tr>
+<tr><td>El zoom es demasiado rápido.</td><td>Alarga el clip o separa los puntos de animación.</td></tr>
+<tr><td>Barras negras a los lados de una foto vertical.</td><td>Usa <span class="ruta">Segmento</span> o <span class="ruta">Cámara y de zoom</span> para llenar el cuadro, o pon detrás (pista 1) una copia de la foto agrandada y desenfocada.</td></tr>
+<tr><td>La reproducción va a saltos.</td><td>Es solo la vista previa. El video exportado saldrá fluido.</td></tr>
+<tr><td>Moví un clip y se desordenó todo.</td><td>Revisa el modo de ratón en la barra de herramientas: algunos modos mueven todas las pistas a la vez. Usa el modo para un solo objeto.</td></tr>
+</table>
+</div>
+</details>
+
+<!-- 14 -->
+<details id="atajos">
+<summary>14. Atajos de teclado</summary>
+<div class="cuerpo">
+<table>
+<tr><th>Tecla</th><th>Acción</th></tr>
+<tr><td><kbd>Barra espaciadora</kbd></td><td>Reproducir / detener</td></tr>
+<tr><td><kbd>T</kbd></td><td>Cortar el clip seleccionado donde está la línea roja</td></tr>
+<tr><td><kbd>Supr</kbd></td><td>Borrar el clip seleccionado</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Deshacer</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Rehacer</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Guardar el proyecto</td></tr>
+<tr><td><kbd>Ctrl</kbd>+clic</td><td>Seleccionar varios clips</td></tr>
+<tr><td><kbd>Ctrl</kbd>+rueda del ratón (en el monitor)</td><td>Acercar o alejar la vista del monitor</td></tr>
+</table>
+<p>Para ver la lista completa de tu versión, busca en el menú <span class="ruta">Archivo → Configuración</span> la opción de <em>Atajos de teclado</em>.</p>
+</div>
+</details>
+</main>
+
+<footer>Guía preparada para uso docente · Diciembre 2026</footer>
+
+<script>
+  function todas(abrir){
+    document.querySelectorAll('details').forEach(function(d){ d.open = abrir; });
+  }
+  // Al hacer clic en el índice, se abre la sección correspondiente
+  function abrirDesdeAncla(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if(!id) return;
+    var d = document.getElementById(id);
+    if(d && d.tagName === 'DETAILS'){
+      d.open = true;
+      d.scrollIntoView({behavior:'smooth', block:'start'});
+      d.querySelector('summary').focus();
+    }
+  }
+  window.addEventListener('hashchange', abrirDesdeAncla);
+  document.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click', function(){ setTimeout(abrirDesdeAncla, 0); });
+  });
+  abrirDesdeAncla();
+</script>
+</body>
+</html>
